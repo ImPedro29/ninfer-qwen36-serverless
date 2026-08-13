@@ -1,0 +1,23 @@
+name: Bootstrap public container package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish linked bootstrap image
+        run: |
+          printf 'FROM scratch\nLABEL org.opencontainers.image.source=https://github.com/ImPedro29/ninfer-qwen36-serverless\n' > Dockerfile
+          docker build -t ghcr.io/impedro29/ninfer-qwen36-vast:bootstrap .
+          docker push ghcr.io/impedro29/ninfer-qwen36-vast:bootstrap
