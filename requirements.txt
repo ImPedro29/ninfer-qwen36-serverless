@@ -1,0 +1,2 @@
+vastai==1.5.4
+setuptools>=80
